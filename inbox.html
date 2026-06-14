@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bandeja de Casos - GestorFPQRS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-shield-halved text-primary"></i>
+            <span>GestorFPQRS</span>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fa-solid fa-chevron-left" style="font-size: 10px;"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-menu">
+            <div class="menu-section">OPERACIÓN</div>
+            <a href="inbox.html" class="menu-item active">
+                <i class="fa-regular fa-folder-open"></i>
+                Bandeja de Casos
+                <span class="badge-notification">6</span>
+            </a>
+            <a href="case-detail.html" class="menu-item">
+                <i class="fa-regular fa-file-lines"></i>
+                Detalle de Caso
+            </a>
+            <a href="fpqrs.html" class="menu-item">
+                <i class="fa-solid fa-list-check"></i>
+                Registrar FPQRS
+            </a>
+            <a href="crear-caso.html" class="menu-item">
+                <i class="fa-solid fa-square-plus"></i>
+                Crear Caso (Operador)
+            </a>
+            <a href="metricas.html" class="menu-item">
+                <i class="fa-solid fa-chart-simple"></i>
+                Métricas
+            </a>
+            <a href="analitica.html" class="menu-item">
+                <i class="fa-solid fa-chart-line"></i>
+                Analítica
+            </a>
+            <a href="exportar.html" class="menu-item">
+                <i class="fa-solid fa-download"></i>
+                Exportar Casos
+            </a>
+
+            <div class="menu-section">ADMINISTRACIÓN</div>
+            <a href="auditoria.html" class="menu-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                Auditoría
+            </a>
+            <a href="parametrizacion.html" class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                Parametrización
+            </a>
+            <a href="parametros-alt.html" class="menu-item">
+                <i class="fa-solid fa-flask"></i>
+                Parámetros Alt.
+            </a>
+            <a href="modelo-cat.html" class="menu-item">
+                <i class="fa-solid fa-book-open"></i>
+                Modelo Cat. Resp.
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="#" class="menu-item" style="padding: 0.5rem; margin-bottom: 0.5rem;">
+                <i class="fa-regular fa-bell"></i>
+                Notificaciones
+            </a>
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fa-regular fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name">Sofía Martínez</span>
+                    <span class="user-role">Administrador</span>
+                </div>
+            </div>
+            <a href="#" class="menu-item" style="padding: 0.5rem; margin-top: 0.5rem; color: #64748b;" id="logoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                Cerrar sesión
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="inbox-container">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Bandeja de Casos</h1>
+                    <div class="page-subtitle">Gestión de casos FPQRS — Actualizado: 07/05/2026 00:18</div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-action" id="btnExport">
+                        <i class="fa-solid fa-download" style="color: #64748b;"></i> Exportar
+                    </button>
+                    <button class="btn-action" id="btnRefresh">
+                        <i class="fa-solid fa-rotate-right" style="color: #64748b;"></i> Actualizar
+                    </button>
+                </div>
+            </div>
+
+        <div class="summary-cards">
+            <div class="summary-card">
+                <i class="fa-regular fa-folder card-icon blue"></i>
+                <div class="card-number">125</div>
+                <div class="card-title">Casos activos</div>
+                <div class="card-desc">En proceso de gestión</div>
+            </div>
+            <div class="summary-card danger">
+                <div class="card-dot red"></div>
+                <i class="fa-solid fa-triangle-exclamation card-icon red"></i>
+                <div class="card-number">111</div>
+                <div class="card-title text-danger">SLA vencido</div>
+                <div class="card-desc">Requiere atención urgente</div>
+            </div>
+            <div class="summary-card warning">
+                <i class="fa-regular fa-clock card-icon yellow"></i>
+                <div class="card-number">2</div>
+                <div class="card-title">Próximos a vencer</div>
+                <div class="card-desc">Vencen en las próximas 24 horas</div>
+            </div>
+            <div class="summary-card success">
+                <i class="fa-regular fa-circle-check card-icon green"></i>
+                <div class="card-number">1</div>
+                <div class="card-title">Cerrados hoy</div>
+                <div class="card-desc">Resueltos en el día</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-toolbar">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar por radicado o nombre del asociado...">
+                </div>
+                <button class="btn-action" id="btnFilters">
+                    <i class="fa-solid fa-filter"></i> Filtros
+                </button>
+            </div>
+            
+            <!-- Panel de Filtros Oculto -->
+            <div id="filterPanel" style="display: none; background: #f8fafc; border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 1rem; margin-bottom: 1rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div>
+                        <label style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">TIPO</label>
+                        <select id="filterTipo" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 0.375rem; outline: none;">
+                            <option value="">Todos</option>
+                            <option value="Queja">Queja</option>
+                            <option value="Petición">Petición</option>
+                            <option value="Sugerencia">Sugerencia</option>
+                            <option value="Reclamo">Reclamo</option>
+                            <option value="Felicitación">Felicitación</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">ESTADO</label>
+                        <select id="filterEstado" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 0.375rem; outline: none;">
+                            <option value="">Todos</option>
+                            <option value="Abierto">Abierto</option>
+                            <option value="En progreso">En progreso</option>
+                            <option value="En Gestión">En Gestión</option>
+                            <option value="Radicado">Radicado</option>
+                            <option value="Cerrado">Cerrado</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">PRIORIDAD</label>
+                        <select id="filterPrioridad" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 0.375rem; outline: none;">
+                            <option value="">Todas</option>
+                            <option value="Alta">Alta</option>
+                            <option value="Media">Media</option>
+                            <option value="Baja">Baja</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; align-items: flex-end;">
+                        <button id="applyFilters" style="background: var(--primary-color); color: white; border: none; padding: 0.5rem 1rem; border-radius: 0.375rem; cursor: pointer; font-weight: 500; width: 100%;">Aplicar Filtros</button>
+                    </div>
+                </div>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>RADICADO <i class="fa-solid fa-chevron-down"></i></th>
+                            <th>FECHA RAD. <i class="fa-solid fa-chevron-down"></i></th>
+                            <th>TIPO <i class="fa-solid fa-chevron-down"></i></th>
+                            <th>SERVICIO <i class="fa-solid fa-chevron-down"></i></th>
+                            <th>CATEGORÍA <i class="fa-solid fa-chevron-down"></i></th>
+                            <th>SUBCATEGORÍA <i class="fa-solid fa-chevron-down"></i></th>
+                            <th>ASOCIADO <i class="fa-solid fa-chevron-down"></i></th>
+                            <th>RESPONSABLE <i class="fa-solid fa-chevron-down"></i></th>
+                            <th>PRIORIDAD <i class="fa-solid fa-chevron-down"></i></th>
+                            <th>ESTADO <i class="fa-solid fa-chevron-down"></i></th>
+                            <th>LÍMITE SLA <i class="fa-solid fa-chevron-down"></i></th>
+                            <th>SEMÁFORO <i class="fa-solid fa-chevron-down"></i></th>
+                        </tr>
+                    </thead>
+                    <tbody id="casesTableBody">
+                        <tr>
+                            <td>FPQRS-2026-04758</td>
+                            <td>07/05/2026</td>
+                            <td><span class="badge-type felicitacion">Felicitación</span></td>
+                            <td>Atención al Asociado</td>
+                            <td>Atención Presencial</td>
+                            <td>Felicitación por exc...</td>
+                            <td>Sandra Milena Aguirre T...</td>
+                            <td>Valentina Ospina Rios</td>
+                            <td><span class="badge-priority baja">Baja</span></td>
+                            <td><span class="badge-status cerrado">Cerrado</span></td>
+                            <td>09/05/2026</td>
+                            <td><span class="semaforo-pill cerrado">Cerrado</span></td>
+                        </tr>
+                        <tr>
+                            <td>FPQRS-2026-04290</td>
+                            <td>07/05/2026</td>
+                            <td><span class="badge-type sugerencia">Sugerencia</span></td>
+                            <td>Pagos y Transferencias</td>
+                            <td>Transferencias Nacionales</td>
+                            <td>Comprobante de tr...</td>
+                            <td>Yolanda Cecilia Prada...</td>
+                            <td>Jorge Iván Castillo</td>
+                            <td><span class="badge-priority baja">Baja</span></td>
+                            <td><span class="badge-status radicado">Radicado</span></td>
+                            <td>08/05/2026</td>
+                            <td><span class="semaforo-pill entiempo">En tiempo</span></td>
+                        </tr>
+                        <tr>
+                            <td>FPQRS-2026-04760</td>
+                            <td>07/05/2026</td>
+                            <td><span class="badge-type sugerencia">Sugerencia</span></td>
+                            <td>Canales Digitales</td>
+                            <td>App Móvil</td>
+                            <td>Sugerencia de nuev...</td>
+                            <td>Andrés Camilo Rojas V...</td>
+                            <td>Iván Darío Zapata</td>
+                            <td><span class="badge-priority baja">Baja</span></td>
+                            <td><span class="badge-status radicado">Radicado</span></td>
+                            <td>12/05/2026</td>
+                            <td><span class="semaforo-pill entiempo">En tiempo</span></td>
+                        </tr>
+                        <tr>
+                            <td>FPQRS-2026-04510</td>
+                            <td>07/05/2026</td>
+                            <td><span class="badge-type sugerencia">Sugerencia</span></td>
+                            <td>Atención al Asociado</td>
+                            <td>Atención Virtual</td>
+                            <td>Chat sin respuesta...</td>
+                            <td>Beatriz Elena Montoya...</td>
+                            <td>Patricia Inés Agudelo</td>
+                            <td><span class="badge-priority normal">Normal</span></td>
+                            <td><span class="badge-status radicado">Radicado</span></td>
+                            <td>08/05/2026</td>
+                            <td><span class="semaforo-pill entiempo">En tiempo</span></td>
+                        </tr>
+                        <tr>
+                            <td>FPQRS-2026-04700</td>
+                            <td>06/05/2026</td>
+                            <td><span class="badge-type sugerencia">Sugerencia</span></td>
+                            <td>Canales Digitales</td>
+                            <td>Portal Web</td>
+                            <td>Sugerencia de mej...</td>
+                            <td>Patricia Inés Londoño V...</td>
+                            <td>Iván Darío Zapata</td>
+                            <td><span class="badge-priority baja">Baja</span></td>
+                            <td><span class="badge-status radicado">Radicado</span></td>
+                            <td>07/05/2026</td>
+                            <td><span class="semaforo-pill proximo">Próximo a vencer</span></td>
+                        </tr>
+                        <tr>
+                            <td>FPQRS-2026-04035</td>
+                            <td>06/05/2026</td>
+                            <td><span class="badge-type sugerencia">Sugerencia</span></td>
+                            <td>Ahorro y Captación</td>
+                            <td>CDT</td>
+                            <td>Error en tasa de CDT</td>
+                            <td>Diana Marcela Ríos Cas...</td>
+                            <td>Camilo Ernesto Herre...</td>
+                            <td><span class="badge-priority baja">Baja</span></td>
+                            <td><span class="badge-status radicado">Radicado</span></td>
+                            <td>11/05/2026</td>
+                            <td><span class="semaforo-pill entiempo">En tiempo</span></td>
+                        </tr>
+                        <tr>
+                            <td>FPQRS-2026-04610</td>
+                            <td>06/05/2026</td>
+                            <td><span class="badge-type sugerencia">Sugerencia</span></td>
+                            <td>Crédito</td>
+                            <td>Refinanciación de Crédito</td>
+                            <td>Inconformidad con...</td>
+                            <td>Beatriz Elena Montoya...</td>
+                            <td>Diana Carolina Rios</td>
+                            <td><span class="badge-priority baja">Baja</span></td>
+                            <td><span class="badge-status radicado">Radicado</span></td>
+                            <td>09/05/2026</td>
+                            <td><span class="semaforo-pill entiempo">En tiempo</span></td>
+                        </tr>
+                        <tr>
+                            <td>FPQRS-2026-04200</td>
+                            <td>06/05/2026</td>
+                            <td><span class="badge-type sugerencia">Sugerencia</span></td>
+                            <td>Cartera y Cobranza</td>
+                            <td>Reestructuración de Crédito</td>
+                            <td>Demora en proces...</td>
+                            <td>Patricia Inés Londoño V...</td>
+                            <td>Adriana Milena Cortés</td>
+                            <td><span class="badge-priority baja">Baja</span></td>
+                            <td><span class="badge-status radicado">Radicado</span></td>
+                            <td>09/05/2026</td>
+                            <td><span class="semaforo-pill entiempo">En tiempo</span></td>
+                        </tr>
+                        <tr>
+                            <td>FPQRS-2026-04751</td>
+                            <td>06/05/2026</td>
+                            <td><span class="badge-type reclamo">Reclamo</span></td>
+                            <td>Ahorro y Captación</td>
+                            <td>Cuenta de Ahorro</td>
+                            <td>Saldo incorrecto en...</td>
+                            <td>Hernán Darío Quintero...</td>
+                            <td>Marcela Suárez Peña</td>
+                            <td><span class="badge-priority alta">Alta</span></td>
+                            <td><span class="badge-status gestion">En Gestión</span></td>
+                            <td>07/05/2026</td>
+                            <td><span class="semaforo-pill proximo">Próximo a vencer</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-pagination">
+                <div class="pagination-info">
+                    Mostrando 1-10 de 205 casos 
+                    <select class="pagination-select">
+                        <option>10 por página</option>
+                    </select>
+                </div>
+                <div class="pagination-controls">
+                    <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn">5</button>
+                    <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+        </div> <!-- fin cont inbox -->
+    </main>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/inbox.js"></script>
+</body>
+</html>

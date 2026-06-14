@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parámetros Alt. - GestorFPQRS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-shield-halved text-primary"></i>
+            <span>GestorFPQRS</span>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fa-solid fa-chevron-left" style="font-size: 10px;"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-menu">
+            <div class="menu-section">OPERACIÓN</div>
+            <a href="inbox.html" class="menu-item">
+                <i class="fa-regular fa-folder-open"></i>
+                Bandeja de Casos
+                <span class="badge-notification">6</span>
+            </a>
+            <a href="case-detail.html" class="menu-item">
+                <i class="fa-regular fa-file-lines"></i>
+                Detalle de Caso
+            </a>
+            <a href="fpqrs.html" class="menu-item">
+                <i class="fa-solid fa-list-check"></i>
+                Registrar FPQRS
+            </a>
+            <a href="crear-caso.html" class="menu-item">
+                <i class="fa-solid fa-square-plus"></i>
+                Crear Caso (Operador)
+            </a>
+            <a href="metricas.html" class="menu-item">
+                <i class="fa-solid fa-chart-simple"></i>
+                Métricas
+            </a>
+            <a href="analitica.html" class="menu-item">
+                <i class="fa-solid fa-chart-line"></i>
+                Analítica
+            </a>
+            <a href="exportar.html" class="menu-item">
+                <i class="fa-solid fa-download"></i>
+                Exportar Casos
+            </a>
+
+            <div class="menu-section">ADMINISTRACIÓN</div>
+            <a href="auditoria.html" class="menu-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                Auditoría
+            </a>
+            <a href="parametrizacion.html" class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                Parametrización
+            </a>
+            <a href="parametros-alt.html" class="menu-item active">
+                <i class="fa-solid fa-flask"></i>
+                Parámetros Alt.
+            </a>
+            <a href="modelo-cat.html" class="menu-item">
+                <i class="fa-solid fa-book-open"></i>
+                Modelo Cat. Resp.
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="#" class="menu-item" style="padding: 0.5rem; margin-bottom: 0.5rem;">
+                <i class="fa-regular fa-bell"></i>
+                Notificaciones
+            </a>
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fa-regular fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name">Sofía Martínez</span>
+                    <span class="user-role">Administrador</span>
+                </div>
+            </div>
+            <a href="#" class="menu-item" style="padding: 0.5rem; margin-top: 0.5rem; color: #64748b;" id="logoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                Cerrar sesión
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Parámetros Alt.</h1>
+                <div class="page-subtitle">Sección de Parámetros Alt.</div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-action">
+                    <i class="fa-solid fa-download" style="color: #64748b;"></i> Exportar
+                </button>
+                <button class="btn-action">
+                    <i class="fa-solid fa-rotate-right" style="color: #64748b;"></i> Actualizar
+                </button>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 rounded-3 p-4 text-center text-muted" style="background:white; border:1px solid #e2e8f0; border-radius:0.75rem;"><i class="fa-regular fa-file fa-3x mb-3"></i><p>Contenido de Parámetros Alt.</p></div></div>
+        </div>
+    </main>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/inbox.js"></script>
+</body>
+</html>

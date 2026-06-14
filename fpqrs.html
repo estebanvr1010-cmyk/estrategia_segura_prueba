@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar caso FPQRS - GestorFPQRS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="public-bg">
+
+<!-- Navbar Superior -->
+<nav class="public-navbar">
+    <div class="public-navbar-container">
+        <div class="brand">
+            <div class="brand-top">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span class="brand-name">GestorFPQRS</span>
+            </div>
+            <div class="brand-bottom">CoopFinanzas — Portal de Atención al Asociado</div>
+        </div>
+        <div class="status-indicator">
+            <div class="status-dot"></div>
+            <span>Servicio disponible</span>
+        </div>
+    </div>
+</nav>
+
+<div class="public-container">
+    <div class="public-header">
+        <h1>Registrar caso FPQRS</h1>
+        <p>Diligencie el formulario para radicar su Felicitación, Petición, Queja, Reclamo o Sugerencia. Los campos marcados con <span class="text-danger">*</span> son obligatorios.</p>
+    </div>
+
+    <div class="alert-box alert-info">
+        <i class="fa-solid fa-circle-info"></i>
+        <div>
+            <strong>Información importante</strong>
+            <div>Al enviar este formulario, su caso será radicado y recibirá un número de seguimiento. Nuestro equipo le contactará según los tiempos de respuesta establecidos por la Superintendencia Financiera de Colombia.</div>
+        </div>
+    </div>
+
+    <form id="fpqrsForm" class="public-form">
+        <!-- Datos personales -->
+        <div class="form-card">
+            <div class="form-card-header">
+                <div class="form-card-icon"><i class="fa-regular fa-user"></i></div>
+                <div>
+                    <h2>Datos personales</h2>
+                    <p>Información del asociado que registra el caso</p>
+                </div>
+            </div>
+            <div class="form-card-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Tipo de identificación <span class="text-danger">*</span></label>
+                        <select class="custom-select public-select" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="CC">Cédula de Ciudadanía</option>
+                            <option value="CE">Cédula de Extranjería</option>
+                            <option value="NIT">NIT</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Número de identificación <span class="text-danger">*</span></label>
+                        <input type="text" class="custom-input" placeholder="Ej: 1082456789" required>
+                    </div>
+                    
+                    <div class="form-group span-2">
+                        <label>Nombre completo <span class="text-danger">*</span></label>
+                        <input type="text" class="custom-input" placeholder="Nombres y apellidos completos" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Correo electrónico <span class="text-danger">*</span></label>
+                        <span class="field-subtitle">Le enviaremos confirmación y actualizaciones a este correo</span>
+                        <input type="email" class="custom-input" placeholder="correo@ejemplo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Número de celular <span class="text-danger">*</span></label>
+                        <input type="tel" class="custom-input" placeholder="3XXXXXXXXX" required>
+                    </div>
+
+                    <div class="form-group span-2">
+                        <label>Dirección de residencia</label>
+                        <input type="text" class="custom-input" placeholder="Calle, carrera, número, ciudad">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Datos del caso -->
+        <div class="form-card">
+            <div class="form-card-header">
+                <div class="form-card-icon"><i class="fa-solid fa-box-archive"></i></div>
+                <div>
+                    <h2>Datos del caso</h2>
+                    <p>Describa detalladamente su solicitud para una atención más ágil</p>
+                </div>
+            </div>
+            <div class="form-card-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Tipo de caso <span class="text-danger">*</span></label>
+                        <span class="field-subtitle">¿Qué tipo de comunicación desea radicar?</span>
+                        <select class="custom-select public-select" required>
+                            <option value="">Seleccionar tipo de caso...</option>
+                            <option>Petición</option>
+                            <option>Queja</option>
+                            <option>Reclamo</option>
+                            <option>Sugerencia</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Servicio <span class="text-danger">*</span></label>
+                        <span class="field-subtitle">¿Sobre qué servicio de la cooperativa es su caso?</span>
+                        <select class="custom-select public-select" required>
+                            <option value="">Seleccionar servicio...</option>
+                            <option>Ahorros</option>
+                            <option>Crédito</option>
+                            <option>Pagos y Transferencias</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Categoría <span class="text-danger">*</span></label>
+                        <span class="field-subtitle">Seleccione primero el servicio para ver las categorías disponibles</span>
+                        <select class="custom-select public-select" required>
+                            <option value="">Seleccionar categoría...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Subcategoría <span class="text-danger">*</span></label>
+                        <span class="field-subtitle">Seleccione la subcategoría que mejor describe su caso</span>
+                        <select class="custom-select public-select" required>
+                            <option value="">Seleccionar subcategoría...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group span-2">
+                        <label>Descripción detallada del caso <span class="text-danger">*</span></label>
+                        <span class="field-subtitle">Incluya fechas, montos, números de transacción y cualquier detalle relevante que facilite la gestión de su caso</span>
+                        <textarea class="custom-textarea public-textarea" rows="4" placeholder="Describa su caso con el mayor detalle posible. Ej: El día 3 de mayo realicé un pago PSE por valor de $2.350.000 con código de transacción PSE-20260503-8847. El dinero fue debitado de mi cuenta pero no fue acreditado en el banco destino..." required></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documentos de soporte -->
+        <div class="form-card">
+            <div class="form-card-header no-icon">
+                <div>
+                    <h2>Documentos de soporte</h2>
+                    <p>Adjunte capturas de pantalla, comprobantes u otros documentos que respalden su caso (máx. 5 archivos, 5 MB c/u)</p>
+                </div>
+            </div>
+            <div class="form-card-body">
+                <div class="file-upload-zone">
+                    <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                    <div class="upload-text">Arrastre archivos aquí o haga clic para seleccionar</div>
+                    <div class="upload-subtext">PDF, JPG, PNG, DOCX — máximo 5 MB por archivo</div>
+                    <input type="file" multiple class="file-input-hidden" id="fileUpload">
+                </div>
+            </div>
+        </div>
+
+        <!-- Autorización -->
+        <div class="form-card">
+            <div class="form-card-body">
+                <div class="auth-checkbox">
+                    <input type="checkbox" id="authDatos" required>
+                    <label for="authDatos">Autorizo a <strong>CoopFinanzas</strong> para recolectar, almacenar, usar y tratar mis datos personales conforme a la Política de Tratamiento de Datos Personales y la Ley 1581 de 2012, con el fin de gestionar mi solicitud FPQRS y contactarme durante el proceso de atención.</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="form-card footer-card">
+            <div class="footer-info">
+                <h3>¿Listo para radicar su caso?</h3>
+                <p>Recibirá un número de radicado y confirmación por correo electrónico</p>
+            </div>
+            <button type="submit" class="btn-submit-fpqrs">
+                Radicar caso FPQRS <i class="fa-solid fa-chevron-right" style="font-size: 0.8rem;"></i>
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/fpqrs.js"></script>
+</body>
+</html>

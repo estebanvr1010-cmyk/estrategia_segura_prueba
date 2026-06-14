@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Caso - GestorFPQRS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-shield-halved text-primary"></i>
+            <span>GestorFPQRS</span>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fa-solid fa-chevron-left" style="font-size: 10px;"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-menu">
+            <div class="menu-section">OPERACIÓN</div>
+            <a href="inbox.html" class="menu-item">
+                <i class="fa-regular fa-folder-open"></i>
+                Bandeja de Casos
+                <span class="badge-notification">6</span>
+            </a>
+            <a href="case-detail.html" class="menu-item active">
+                <i class="fa-regular fa-file-lines"></i>
+                Detalle de Caso
+            </a>
+            <a href="fpqrs.html" class="menu-item">
+                <i class="fa-solid fa-list-check"></i>
+                Registrar FPQRS
+            </a>
+            <a href="crear-caso.html" class="menu-item">
+                <i class="fa-solid fa-square-plus"></i>
+                Crear Caso (Operador)
+            </a>
+            <a href="metricas.html" class="menu-item">
+                <i class="fa-solid fa-chart-simple"></i>
+                Métricas
+            </a>
+            <a href="analitica.html" class="menu-item">
+                <i class="fa-solid fa-chart-line"></i>
+                Analítica
+            </a>
+            <a href="exportar.html" class="menu-item">
+                <i class="fa-solid fa-download"></i>
+                Exportar Casos
+            </a>
+
+            <div class="menu-section">ADMINISTRACIÓN</div>
+            <a href="auditoria.html" class="menu-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                Auditoría
+            </a>
+            <a href="parametrizacion.html" class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                Parametrización
+            </a>
+            <a href="parametros-alt.html" class="menu-item">
+                <i class="fa-solid fa-flask"></i>
+                Parámetros Alt.
+            </a>
+            <a href="modelo-cat.html" class="menu-item">
+                <i class="fa-solid fa-book-open"></i>
+                Modelo Cat. Resp.
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="#" class="menu-item" style="padding: 0.5rem; margin-bottom: 0.5rem;">
+                <i class="fa-regular fa-bell"></i>
+                Notificaciones
+            </a>
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fa-regular fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name">Sofía Martínez</span>
+                    <span class="user-role">Administrador</span>
+                </div>
+            </div>
+            <a href="#" class="menu-item" style="padding: 0.5rem; margin-top: 0.5rem; color: #64748b;" id="logoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                Cerrar sesión
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="case-detail-container">
+            <!-- Header -->
+            <div class="case-header mb-4">
+                <div class="breadcrumb">
+                    <a href="inbox.html"><i class="fa-solid fa-chevron-left" style="font-size: 0.6rem; margin-right: 2px;"></i> Bandeja de Casos</a> / FPQRS-2026-04779
+                </div>
+                <div class="flex-between flex-wrap">
+                    <div>
+                        <div class="flex-row gap-3 mb-1">
+                            <h1 class="page-title mb-0" style="font-size: 1.5rem; margin:0;">FPQRS-2026-04779</h1>
+                            <span style="font-size: 0.875rem; color:#f59e0b; font-weight:500;">Pendiente de Información</span>
+                            <span style="font-size: 0.875rem; color:#ef4444; font-weight:500;">Queja</span>
+                            <span class="semaforo-text danger"><i class="fa-solid fa-circle"></i> Vencido</span>
+                        </div>
+                        <div class="page-subtitle" style="margin-top:0.25rem;">Radicado el 04/05/2026 18:00 - Canal: App Móvil</div>
+                    </div>
+                    <button class="btn-action-outline mt-2 mt-md-0">
+                        <i class="fa-solid fa-user-plus text-muted"></i> Reasignar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Alert -->
+            <div class="alert-box alert-danger mb-4">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div>
+                    <strong>SLA vencido — Atención urgente requerida</strong>
+                    <div style="margin-top: 0.2rem;">La fecha límite de respuesta fue 05/05/2026 03:00. Este caso requiere acción inmediata.</div>
+                </div>
+            </div>
+
+            <div class="detail-layout">
+                <!-- Left Column -->
+                <div class="detail-main">
+                    <!-- Datos del Asociado -->
+                    <div class="detail-card mb-3">
+                        <div class="card-header-icon">
+                            <i class="fa-regular fa-user text-muted"></i> Datos del Asociado
+                        </div>
+                        <div class="data-grid grid-3">
+                            <div class="data-item">
+                                <label>NOMBRE</label>
+                                <div>Jorge Luis Patiño Restrepo</div>
+                            </div>
+                            <div class="data-item">
+                                <label>IDENTIFICACIÓN</label>
+                                <div>CC 71456023</div>
+                            </div>
+                            <div class="data-item">
+                                <label>CORREO</label>
+                                <div>jl.patino@empresa.com.co</div>
+                            </div>
+                            <div class="data-item">
+                                <label>CELULAR</label>
+                                <div>3209876543</div>
+                            </div>
+                            <div class="data-item span-2">
+                                <label>DIRECCIÓN</label>
+                                <div>Av El Poblado #12-45, Medellín</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Datos del Caso -->
+                    <div class="detail-card mb-3">
+                        <div class="card-header-icon">
+                            <i class="fa-regular fa-folder text-muted"></i> Datos del Caso
+                        </div>
+                        <div class="data-grid grid-3">
+                            <div class="data-item">
+                                <label>SERVICIO</label>
+                                <div>Pagos y Transferencias</div>
+                            </div>
+                            <div class="data-item">
+                                <label>CATEGORÍA</label>
+                                <div>Pago PSE</div>
+                            </div>
+                            <div class="data-item">
+                                <label>SUBCATEGORÍA</label>
+                                <div>Pago PSE no acreditado en destino</div>
+                            </div>
+                            <div class="data-item">
+                                <label>RESPONSABLE</label>
+                                <div>Rodrigo Esteban Muñoz</div>
+                                <div class="text-muted" style="font-size:0.7rem; margin-top: 0.1rem;">Operaciones Financieras</div>
+                            </div>
+                            <div class="data-item">
+                                <label>PRIORIDAD</label>
+                                <div><span class="badge-priority critica rounded-pill">Crítica</span></div>
+                            </div>
+                            <div class="data-item">
+                                <label>SLA APLICADO</label>
+                                <div>4h</div>
+                            </div>
+                            <div class="data-item">
+                                <label>FECHA LÍMITE SLA</label>
+                                <div class="text-danger">05/05/2026 03:00</div>
+                            </div>
+                            <div class="data-item span-2">
+                                <label>TIPO DE CAUSA</label>
+                                <div>Falla en pasarela de pago PSE</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabs and Description -->
+                    <div class="detail-card tabs-card">
+                        <div class="detail-tabs" style="overflow-x: auto;">
+                            <div class="tab active"><i class="fa-regular fa-file-lines"></i> Descripción</div>
+                            <div class="tab"><i class="fa-regular fa-comment"></i> Comentarios <span class="tab-count">3</span></div>
+                            <div class="tab"><i class="fa-solid fa-paperclip"></i> Adjuntos <span class="tab-count">1</span></div>
+                            <div class="tab"><i class="fa-solid fa-clock-rotate-left"></i> Historial <span class="tab-count">11</span></div>
+                            <div class="tab"><i class="fa-regular fa-comments"></i> Respuestas</div>
+                        </div>
+                        <div class="tab-content">
+                            <label class="section-label mb-2">DESCRIPCIÓN DEL CASO</label>
+                            <p class="description-text">
+                                Pago PSE por $ 2.350.000 al banco Davivienda no fue acreditado. Código: PSE-20260503-8847
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="detail-sidebar">
+                    <div class="detail-card mb-3">
+                        <label class="section-label px-3 pt-3 mb-2">ESTADO ACTUAL</label>
+                        <div class="status-list px-3 pb-3">
+                            <div class="status-row">
+                                <span>Estado</span>
+                                <span style="color:#f59e0b; font-weight:600;">Pendiente de Información</span>
+                            </div>
+                            <div class="status-row">
+                                <span>Prioridad</span>
+                                <span class="badge-priority critica rounded-pill">Crítica</span>
+                            </div>
+                            <div class="status-row">
+                                <span>Responsable</span>
+                                <span style="font-weight:500; color:var(--text-main);">Rodrigo Esteban Muñoz</span>
+                            </div>
+                            <div class="status-row">
+                                <span>SLA</span>
+                                <span style="font-weight:500; color:var(--text-main);">4h</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card mb-3 p-3">
+                        <div class="card-title-normal">
+                            <i class="fa-solid fa-gear text-muted"></i> Cambiar estado
+                        </div>
+                        <select class="custom-select">
+                            <option>Pendiente de Información</option>
+                        </select>
+                    </div>
+
+                    <div class="detail-card mb-3 p-3">
+                        <div class="card-title-normal">
+                            <i class="fa-solid fa-triangle-exclamation text-warning"></i> Cambiar prioridad
+                        </div>
+                        <div class="info-alert mb-2">
+                            Solo se muestran las prioridades permitidas para esta categoría. El SLA se recalculará automáticamente.
+                        </div>
+                        <select class="custom-select warning-select">
+                            <option>Prioridad actual: Crítica</option>
+                        </select>
+                    </div>
+
+                    <div class="detail-card mb-3 p-3">
+                        <div class="card-title-normal">
+                            <i class="fa-solid fa-user-plus text-muted"></i> Reasignar caso
+                        </div>
+                        <div class="text-muted mb-2" style="font-size:0.75rem; line-height:1.4;">Transfiera este caso a otro operador. El cambio quedará registrado en la trazabilidad.</div>
+                        <select class="custom-select">
+                            <option>Responsable: Rodrigo Esteban</option>
+                        </select>
+                    </div>
+
+                    <div class="detail-card mb-3 p-3">
+                        <div class="card-title-normal">
+                            <i class="fa-regular fa-comment text-muted"></i> Registrar observación
+                        </div>
+                        <textarea class="custom-textarea mb-2" rows="3" placeholder="Escriba su observación interna o respuesta al asociado..."></textarea>
+                        <div class="checkbox-wrap mb-3">
+                            <input type="checkbox" id="notifyUser">
+                            <label for="notifyUser">Notificar esta respuesta al asociado</label>
+                        </div>
+                        <button class="btn-primary-full">Registrar observación</button>
+                    </div>
+
+                    <div class="detail-card p-3">
+                        <label class="section-label mb-2">ACCIONES FINALES</label>
+                        <button class="btn-success-full mb-2"><i class="fa-solid fa-lock"></i> Cerrar caso</button>
+                        <button class="btn-danger-outline-full"><i class="fa-solid fa-ban"></i> Anular caso</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/inbox.js"></script>
+</body>
+</html>
